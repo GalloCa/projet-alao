@@ -52,8 +52,22 @@ class QuizRequest(BaseModel):
     categorie: List[str]
     number_of_questions: int
 
+# Note : quand j'ai testé l'API en retour c'est sous forme de dict, je 
+# pense qu'on peut créer une classe pour rendre en format langage naturel 
+# Du genre :
+# class QuestionOut(BaseModel):
+#   question: str = Field(
+#       ...,
+#       description="Énoncé du QCM à ajouter",
+#       example="Sur quel axe s’établissent les relations syntagmatiques ?",
+#   )
+# A faire pour les 9 colonnes
+# et du coup si j'ai bien compris, il faut modifier dans QuizzResponse() le List[dict] par List[QuestionOut]
+
 class QuizResponse(BaseModel):
     quiz: List[dict]
+
+
 
 @api.post("/generate_quiz", 
           response_model=QuizResponse,
