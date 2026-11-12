@@ -3,44 +3,83 @@
 # Author: Nicolas DAVID <davidnic@univ-grenoble-alpes.fr>
 
 from fastapi import FastAPI
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List, Optional
 import pandas as pd
 import random
 
-api = FastAPI()
+# Rajout de la méthode Field de pydantic pour faire la documentation - voir ligne 46 pour utilisation
 
+api = FastAPI( # Rajout des métadonnées globales de l'api
+    title = "NAME TEST",
+    description="""
+    Description du projet / consignes / référence / cadre académique ?
+    """,
+    version= "1.0.0",
+    contact= {
+        "name" : "nous",
+        "email" : "etudiant@etu.univ-grenoble-alpes.fr,"
+    },
+)
+
+
+# endpoint à documenter => tags, summary, reponses HTTP
 @api.get('/')
 def get_index():
-    return {"clé": "valeur"}
+    return {"clé": "valeur"} # changer clé : valeur par statut : ok, message : API ok
 
-@api.get("/verify")
+@api.get("/verify") 
 def verify():
     return {"clé": "valeur"}
 
-def load_data():
-    return pd.read_csv('questions.csv').to_dict(orient='records')
-
+def load_data(): # robustification du chargement avec try/except
+    try: 
+        df = pd.read_csv('questions.csv').fillna("")
+        return df.to_dict(orient='records')
+    except FileNotFoundError : 
+        return []
+  
 data = load_data()
 
+
 class QuizRequest(BaseModel):
-    level: str
+    level: str = Field(
+        ...,
+        description= "Niveau académique de difficulté ciblé (ex. 'L3', 'M1')",
+        examples= "L3",
+    )
+
     categorie: List[str]
     number_of_questions: int
 
 class QuizResponse(BaseModel):
     quiz: List[dict]
 
-@api.post("/generate_quiz", response_model=QuizResponse)
+@api.post("/generate_quiz", 
+          response_model=QuizResponse,
+          tags=["Quiz"],# # tags => permet de regrouper et organiser les différents points de terminaison
+          summary="" ,# 
+          description= "",# 
+          responses= { # réponses serveurs - forme => {code : {description : "ce qui est affiché"}}
+              200: {},
+              400: {},
+              422: {},
+              500: {},
+            }
+          )
 def generate_quiz(request: QuizRequest):
-
+    """Commentaire"""
     filtered_data = [q for q in data if q["niveau"] == request.level and q["categorie"] in request.categorie]
+
+    # A rajouter => lever une erreur 400 si jamais on entre qu'on veut 10 questions
+    # de niveau M1 mais y'en a que 6 qui existe
 
     quiz = random.sample(filtered_data, request.number_of_questions)
 
     return {"quiz": quiz}
 
 class QuestionRequest(BaseModel):
+    # Pareil que pour la classe QuizzRequest avec Field pour ajouter des descriptions
     question: str
     categorie: str
     niveau: str
@@ -71,3 +110,4 @@ def create_question(request: QuestionRequest):
     df.to_csv('questions.csv', index=False)
 
     return {"clé": "valeur"}
+
