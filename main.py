@@ -10,9 +10,7 @@ import random
 
 # Rajout de la méthode Field de pydantic pour faire la documentation - voir ligne 46 pour utilisation
 
-api = FastAPI( # Rajout des métadonnées globales de l'api
-    title = "NAME TEST",
-    description="""
+api = FastAPI(description="""
     Description du projet / consignes / référence / cadre académique ?
     """,
     version= "1.0.0",
@@ -21,7 +19,6 @@ api = FastAPI( # Rajout des métadonnées globales de l'api
         "email" : "etudiant@etu.univ-grenoble-alpes.fr,"
     },
 )
-
 
 # endpoint à documenter => tags, summary, reponses HTTP
 @api.get('/')
@@ -46,7 +43,7 @@ class QuizRequest(BaseModel):
     level: str = Field(
         ...,
         description= "Niveau académique de difficulté ciblé (ex. 'L3', 'M1')",
-        examples= "L3",
+        example= "L3",
     )
 
     categorie: List[str]
