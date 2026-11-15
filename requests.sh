@@ -6,8 +6,8 @@ curl -X 'POST' -i \
   'http://localhost:8000/generate_quiz' \
   -H 'Content-Type: application/json' \
   -d '{
-  "level": "Débutant",
-  "categories": ["Culture"],
+  "level": "L1",
+  "categorie": ["Demarche"],
   "number_of_questions": 1
 }'
 
@@ -16,8 +16,8 @@ curl -X 'POST' -i \
   -H 'Content-Type: application/json' \
   -d '{
   "question": "Qui est Ariana Grande ?",
-  "categorie": "Culture",
-  "niveau": "Débutant",
+  "categorie": "Demarche",
+  "niveau": "L1",
   "reponse": "D",
   "reponseA": "Une chanteuse",
   "reponseB": "Une actrice",
