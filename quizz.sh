@@ -10,6 +10,7 @@ for ((i=1; i<=nb_questions; i++)); do
     repB=$(jq -r '.quiz[0].reponseB' <<< "$donnee")
     repC=$(jq -r '.quiz[0].reponseC' <<< "$donnee")
     repD=$(jq -r '.quiz[0].reponseD' <<< "$donnee")
+    com=$(jq -r '.quiz[0].commentaire' <<< "$donnee")
 
     echo
     echo "Q$i. $question"
@@ -25,6 +26,7 @@ for ((i=1; i<=nb_questions; i++)); do
         ((bonnes_reponses++))
     else
         echo "Dommage, la bonne réponse était $bonne"
+        echo "$com"
     fi
 done
 
