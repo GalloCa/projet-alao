@@ -112,7 +112,7 @@ class QuestionOut(BaseModel):
         example="La grammaire s'intéresse uniquement à  l'oral tandis que la linguistique n'analyse que l'écrit."
     )
     commentaire: str = Field(
-        ...,
+        default="",
         description="Extrait de l'ouvrage de référence et source de la question",
         example="Fiche 1 : « La linguistique adopte une posture scientifique et descriptive des usages réels, à  l'inverse de la grammaire normative qui édicte les règles du bien parler/écrire.» Source : Siouffi & Van Raemdonck (1999), Fiche 1: Linguistique et grammaire, pp. 8-9."
     )
@@ -170,7 +170,7 @@ class QuestionRequest(BaseModel):
             example="La grammaire s'intéresse uniquement à  l'oral tandis que la linguistique n'analyse que l'écrit."
         )
         commentaire: str = Field(
-            ...,
+            default="",
             description="Extrait de l'ouvrage de référence et source de la question",
             example="Fiche 1 : « La linguistique adopte une posture scientifique et descriptive des usages réels, à  l'inverse de la grammaire normative qui édicte les règles du bien parler/écrire.» Source : Siouffi & Van Raemdonck (1999), Fiche 1: Linguistique et grammaire, pp. 8-9."
         )
@@ -297,6 +297,7 @@ def create_question(request: QuestionRequest):
         "reponseD": request.reponseD,
         "commentaire": request.commentaire
     }
+    
 
     data.append(new_question)
 
