@@ -1,0 +1,37 @@
+====================================================================
+JOURNAL DES MODIFICATIONS  - PROJET API QUIZ ALAO
+Elsa KAHN & Caroline GALLO 
+====================================================================
+
+1. ENRICHISSEMENT DE LA DOCUMENTATION OPENAPI / SWAGGER (main.py)
+- Ajout des métadonnées globales dans FastAPI() : title, description
+  (cadre académique M2 IDL et référence à Siouffi & Van Raemdonck, 1999),
+  version="1.0.0" et contact des auteurs.
+- Typage strict et auto-documentation des schémas Pydantic (QuizRequest,
+  QuestionOut, QuizResponse, QuestionRequest) via Field(..., description,
+  example, contrainte ge=1 sur number_of_questions).
+- Ajout de la colonne 'commentaire' dans les modèles pour assurer la
+  traçabilité bibliographique et la rétroaction didactique.
+- Organisation des endpoints par tags ("Système", "Quiz", "Gestion des
+  questions"), ajout de summary, description avec exemples cURL et
+  documentation explicite des codes HTTP (200, 400, 422, 500).
+
+2. ROBUSTIFICATION DU CODE & GESTION DES ERREURS
+- Sécurisation de load_data() : ajout d'un bloc try/except FileNotFoundError
+  et nettoyage des valeurs manquantes via .fillna("").
+- Prévention du crash serveur sur POST /generate_quiz : vérification
+  préalable de la taille du vivier filtré et levée explicite d'une
+  HTTPException(status_code=400) si le nombre de questions disponibles
+  est inférieur au nombre demandé.
+
+3. NORMALISATION DE LA BASE DE DONNÉES (questions.csv)
+- Création de 100 QCM sourcés à partir de "100 fiches pour comprendre
+  la linguistique" (1 question par fiche).
+- Développement du script convertir.py pour nettoyer et normaliser
+  l'export Google Sheets vers un fichier CSV UTF-8 compatible avec Pandas.
+
+4. PROTOTYPE BONUS (demo_securite_perf.py)
+- Ajout d'un script autonome (rédigé avec l'assistance d'une IA) pour
+  illustrer les pistes d'évolution : mesure du temps d'exécution serveur
+  (en-tête X-Process-Time), verrouillage de l'écriture par clé d'API
+  (X-API-Key / erreur 401) et configuration CORS.
